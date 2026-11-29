@@ -29,7 +29,9 @@ def run():
             missing=cur.execute(f"SELECT COUNT_BIG(*) FROM {old} r WHERE BatchID=? AND NOT EXISTS(SELECT 1 FROM {source} s WHERE s.[{key}]=r.[{key}])",base).fetchone()[0]
             if missing:
                 raise RuntimeError(f"{entity}: {missing} missing source keys; review required")
-            cur.execute(f"SELECT s.* INTO #Delta_{entity} FROM {source} s LEFT JOIN {old} r ON r.BatchID=? AND r.[{key}]=s.[{key}] WHERE r.[{key}] IS NULL OR EXISTS(SELECT {projection('s')} EXCEPT SELECT {projection('r')})",base)
+            # Create the temp table in the session scope, without bound parameters.
+            cur.execute(f"SELECT TOP (0) s.* INTO #Delta_{entity} FROM {source} s")
+            cur.execute(f"INSERT #Delta_{entity}({cols}) SELECT s.* FROM {source} s LEFT JOIN {old} r ON r.BatchID=? AND r.[{key}]=s.[{key}] WHERE r.[{key}] IS NULL OR EXISTS(SELECT {projection('s')} EXCEPT SELECT {projection('r')})",base)
             changed=cur.execute(f"SELECT COUNT_BIG(*) FROM #Delta_{entity}").fetchone()[0]
             count=cur.execute(f"SELECT COUNT_BIG(*) FROM {source} s").fetchone()[0]
             stats.append((entity,cols,key,changed,count))
