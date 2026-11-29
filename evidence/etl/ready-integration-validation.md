@@ -1,0 +1,3 @@
+# Validación READY — lote 1
+
+Captura SSMS del laboratorio: lote 1, 228265 líneas, 70510 facturas distintas, ventas antes de impuestos 172261341.20, impuestos 25782098.25, ventas con impuestos 198043439.45 y utilidad 85729180.90. Los conteos coinciden con el origen. La suma de ventas antes de impuestos e impuestos coincide con ventas totales. Estos resultados son referencia para reconciliar el DW y las medidas DAX. No se confirma aún carga DW, moneda de presentación, incrementalidad ni idempotencia del flujo completo. Se observan también los diagramas RAW y CLEAN guardados en SSMS. Evidencia escrita basada en la captura suministrada; imagen pendiente de publicación.
