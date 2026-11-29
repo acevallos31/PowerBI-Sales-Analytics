@@ -29,7 +29,7 @@ SQL Server 2022 y ejecución programada mediante Docker. Carga inicial, validaci
 | Utilidad | 85729180.90 |
 | Margen | 49.77 % |
 
-Periodo con ventas: enero 2013 a mayo 2016. El PBIX utiliza datos importados; la consulta sin conexión debe verificarse en Power BI Desktop. Actualizar requiere acceso al origen SQL Server. Los CSV constituyen una exportación independiente, no el origen actual del PBIX.
+Periodo con ventas: enero 2013 a mayo 2016. El PBIX utiliza datos importados; la consulta sin conexión fue confirmada manualmente por el estudiante en Power BI Desktop. Actualizar requiere acceso al origen SQL Server. Los CSV constituyen una exportación independiente, no el origen actual del PBIX.
 
 ## Entrega del avance
 PDF, PBIX y datos preparados. La lista de requisitos registrada contempla problema, usuarios, decisiones, preguntas, fuente, registros, variables, limpieza, objetivo, modelo y tres hallazgos; Inicio y Vista Ejecutiva con al menos tres KPI, tres visualizaciones distintas y un segmentador. Confirmar contra la rúbrica oficial antes de entregar.
@@ -37,5 +37,8 @@ PDF, PBIX y datos preparados. La lista de requisitos registrada contempla proble
 ## Seguridad y alcance
 Repositorio público: no publicar credenciales, tokens, configuraciones privadas ni documentos académicos con datos personales. Se utiliza la base de ejemplo de Microsoft. No se incluyen React, FastAPI ni servicios de IA.
 
+## Evidencias
+- [Validación Power BI y fórmulas DAX](evidence/powerbi/advance-50-validation.md).
+
 ## Pendientes
-Prueba offline del PBIX, revisión de rúbrica oficial y entrega en Canvas. Instalador multiplataforma y pruebas ampliadas del ETL para el proyecto final.
+Revisión de rúbrica oficial y entrega en Canvas. Instalador multiplataforma y pruebas ampliadas del ETL para el proyecto final.
