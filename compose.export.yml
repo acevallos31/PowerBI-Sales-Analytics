@@ -1,0 +1,16 @@
+services:
+  exporter:
+    build:
+      context: .
+      dockerfile: docker/etl.Dockerfile
+    environment:
+      POWERBI_READER_PASSWORD: ${POWERBI_READER_PASSWORD:?Set reader password in shell}
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./etl:/app/etl:ro
+      - ./exports:/exports
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    profiles: ["export"]
+    command: ["python", "/app/etl/export_csv.py"]
