@@ -1,0 +1,41 @@
+name: powerbi-sales-analytics
+services:
+  sqlserver:
+    image: ${MSSQL_IMAGE:?Set MSSQL_IMAGE}
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD}
+      TZ: ${TZ:-America/Tegucigalpa}
+    ports:
+      - "${SQL_BIND_ADDRESS:-127.0.0.1}:${SQL_PORT:-1433}:1433"
+    volumes:
+      - sql_data:/var/opt/mssql
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa
+          -P "$$MSSQL_SA_PASSWORD" -C -b -Q "SELECT 1" >/dev/null
+      interval: 15s
+      timeout: 10s
+      retries: 30
+      start_period: 60s
+  etl:
+    build:
+      context: .
+      dockerfile: docker/etl.Dockerfile
+    environment:
+      SQL_HOST: sqlserver
+      SQL_PORT: "1433"
+      SOURCE_DATABASE: ${SOURCE_DATABASE:-WideWorldImporters}
+      WAREHOUSE_DATABASE: ${WAREHOUSE_DATABASE:-SalesAnalyticsDW}
+      TZ: ${TZ:-America/Tegucigalpa}
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    profiles: ["etl"]
+    command: ["python", "-c", "import pandas, pyodbc; print('ETL dependencies available')"]
+volumes:
+  sql_data:
