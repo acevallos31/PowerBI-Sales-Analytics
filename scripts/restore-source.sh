@@ -13,19 +13,19 @@ elif [[ "$state" != ABSENT ]]; then
   exit 1
 else
   mkdir -p data/raw
-  backup=data/raw/WideWorldImporters-Full.bak
-  url=https://github.com/microsoft/sql-server-samples/releases/download/wide-world-importers-v1.0/WideWorldImporters-Full.bak
+  backup=data/raw/WideWorldImporters-Standard.bak
+  url=https://github.com/microsoft/sql-server-samples/releases/download/wide-world-importers-v1.0/WideWorldImporters-Standard.bak
   if [[ ! -s "$backup" ]]; then
     curl --fail --location --retry 3 --output "$backup.part" "$url"
     mv "$backup.part" "$backup"
   fi
   sha256sum "$backup"
   docker compose exec -T -u 0 sqlserver mkdir -p /var/opt/mssql/backup
-  docker compose cp "$backup" sqlserver:/var/opt/mssql/backup/wwi.bak
-  docker compose exec -T -u 0 sqlserver chmod 644 /var/opt/mssql/backup/wwi.bak
-  sql -Q "RESTORE FILELISTONLY FROM DISK=N'/var/opt/mssql/backup/wwi.bak';"
-  sql -Q "RESTORE VERIFYONLY FROM DISK=N'/var/opt/mssql/backup/wwi.bak';"
-  sql -Q "RESTORE DATABASE WideWorldImporters FROM DISK=N'/var/opt/mssql/backup/wwi.bak' WITH MOVE N'WWI_Primary' TO N'/var/opt/mssql/data/WideWorldImporters.mdf', MOVE N'WWI_UserData' TO N'/var/opt/mssql/data/WideWorldImporters_userdata.ndf', MOVE N'WWI_Log' TO N'/var/opt/mssql/data/WideWorldImporters.ldf', MOVE N'WWI_InMemory_Data_1' TO N'/var/opt/mssql/data/WideWorldImporters_InMemory_Data_1', STATS=10;"
+  docker compose cp "$backup" sqlserver:/var/opt/mssql/backup/wwi-standard.bak
+  docker compose exec -T -u 0 sqlserver chmod 644 /var/opt/mssql/backup/wwi-standard.bak
+  sql -Q "RESTORE FILELISTONLY FROM DISK=N'/var/opt/mssql/backup/wwi-standard.bak';"
+  sql -Q "RESTORE VERIFYONLY FROM DISK=N'/var/opt/mssql/backup/wwi-standard.bak';"
+  sql -Q "RESTORE DATABASE WideWorldImporters FROM DISK=N'/var/opt/mssql/backup/wwi-standard.bak' WITH MOVE N'WWI_Primary' TO N'/var/opt/mssql/data/WWI_Standard.mdf', MOVE N'WWI_UserData' TO N'/var/opt/mssql/data/WWI_Standard_userdata.ndf', MOVE N'WWI_Log' TO N'/var/opt/mssql/data/WWI_Standard.ldf', STATS=10;"
 fi
 sql -Q "SELECT name,state_desc FROM sys.databases WHERE name=N'WideWorldImporters';"
 sql -d WideWorldImporters -Q "SET NOCOUNT ON; SELECT COUNT_BIG(*) AS InvoiceCount FROM Sales.Invoices; SELECT COUNT_BIG(*) AS InvoiceLineCount FROM Sales.InvoiceLines;"
