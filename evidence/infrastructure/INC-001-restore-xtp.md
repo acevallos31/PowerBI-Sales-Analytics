@@ -1,0 +1,3 @@
+# INC-001 — Restauración de origen
+
+Fecha local: 2026-11-28. RESTORE VERIFYONLY aprobado para Full; recuperación XTP fallida con errores 41316, 0x82000007 y 0x82000018 (Failed to load XTP checkpoint). IsXTPSupported=1. Base en estado SUSPECT. Se ejecutó DROP DATABASE condicionado al estado SUSPECT desde master, con mensaje Failed database removed successfully. No se eliminó el volumen Docker. Se seleccionó el respaldo Standard y rutas de archivos distintas para evitar colisiones con archivos residuales. Causa interna no determinada; solución pendiente de prueba. Evidencia basada en capturas de la sesión, imágenes aún pendientes de publicación.

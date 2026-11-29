@@ -1,0 +1,5 @@
+*
+!docker/
+!docker/etl.Dockerfile
+!etl/
+!etl/requirements.txt
