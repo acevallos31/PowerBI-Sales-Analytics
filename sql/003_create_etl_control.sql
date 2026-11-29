@@ -31,8 +31,9 @@ CREATE TABLE control.DataQualityLog (
     RuleName nvarchar(128) NOT NULL,
     SourceEntity nvarchar(128) NOT NULL,
     CheckedRows bigint NOT NULL CHECK (CheckedRows >= 0),
-    FailedRows bigint NOT NULL CHECK (FailedRows >= 0 AND FailedRows <= CheckedRows),
-    LoggedAt datetime2(7) NOT NULL DEFAULT SYSUTCDATETIME()
+    FailedRows bigint NOT NULL,
+    LoggedAt datetime2(7) NOT NULL DEFAULT SYSUTCDATETIME(),
+    CONSTRAINT CK_DataQualityLog_FailedRows CHECK (FailedRows >= 0 AND FailedRows <= CheckedRows)
 );
 GO
 IF OBJECT_ID(N'quarantine.RejectedRecords',N'U') IS NULL
