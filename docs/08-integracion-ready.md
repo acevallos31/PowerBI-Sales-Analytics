@@ -1,0 +1,4 @@
+# Integracion READY
+La tabla ready.Sales integra siete entidades CLEAN por BatchID y claves comerciales. El grano es una linea de factura. Los importes conservan precision decimal; NetAmount = ExtendedPrice - TaxAmount, TotalAmount = ExtendedPrice. Se conserva IsCreditNote y el signo original de cantidades e importes. La ubicacion corresponde a la ciudad de entrega registrada actualmente en el cliente, no necesariamente a la ubicacion historica de cada factura. Las dimensiones utilizan atributos vigentes del lote.
+ 
+Ejecutar bash scripts/integrate-ready.sh 1. La carga exige lote FULL validado sin rechazos, utiliza transaccion y bloqueo compartido con las otras etapas, reemplaza READY del mismo lote y verifica conteos y valores monetarios por linea. No modifica CLEAN ni RAW. No actualiza checkpoints ni cierra el lote. Verificar sql/013_verify_ready_sales.sql. Pendiente de prueba en laboratorio; carga DW e incrementalidad pendientes.

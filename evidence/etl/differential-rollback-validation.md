@@ -1,0 +1,3 @@
+# Validación diferencial con cambios simulados
+
+Revisión probada: bd061f1. La captura de terminal confirma InsertedRows=1, UpdatedRows=1, MissingSourceRows=0, TotalFacts=228266. Mensajes: DIFFERENTIAL DW LOAD PASSED; INSERT UPDATE SCD TYPE 1 ASSERTIONS PASSED; ROLLBACK BASELINE CHECK PASSED. Las aserciones versionadas confirman retorno a 228265 hechos, ventas netas y utilidad originales y lote 2 SUCCEEDED con LoadedRows=0. Se probó SCD tipo 1 y conservación de claves en los registros seleccionados. No se modificó OLTP. No equivale a una prueba de extracción incremental, detección de eliminaciones o fallo involuntario. Imagen pendiente de publicación.

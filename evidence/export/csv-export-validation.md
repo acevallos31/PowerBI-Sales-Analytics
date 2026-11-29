@@ -1,0 +1,3 @@
+# Validacion de exportacion CSV
+
+Revision a4a1393. Capturas de terminal del 29 de noviembre de 2026 confirman CSV EXPORT PASSED mediante el usuario powerbi_reader. DimFecha: 1461; DimCliente: 663; DimProducto: 227; DimVendedor: 10; FactVentas: 228265; SalesAnalytics: 228265. Manifest JSON generado con SHA256 por archivo. Totales: ventas netas 172261341.20, impuestos 25782098.25, ventas totales 198043439.45, utilidad 85729180.90. Exportacion aprobada en Debian; falta transferir archivos, verificar hashes en destino y probar Power BI Desktop. No se publican credenciales ni datos CSV en este commit.
