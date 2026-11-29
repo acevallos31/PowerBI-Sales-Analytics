@@ -1,0 +1,24 @@
+services:
+  scheduler:
+    build:
+      context: .
+      dockerfile: docker/etl.Dockerfile
+    environment:
+      SQL_PASSWORD: ${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD}
+      ETL_INTERVAL_SECONDS: ${ETL_INTERVAL_SECONDS:-900}
+      TZ: ${TZ:-America/Tegucigalpa}
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./etl:/app/etl:ro
+      - ./sql:/app/sql:ro
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    profiles: ["scheduler"]
+    command: ["python", "/app/etl/scheduler.py"]
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
