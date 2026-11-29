@@ -12,6 +12,18 @@ ENTITIES = {
     "Cities": ("Application", "CityID CityName StateProvinceID LastEditedWhen"),
 }
 
+# Temporal dimensions expose ValidFrom, not LastEditedWhen.
+# Preserve the source timestamp in SQL without converting its precision.
+TEMPORAL_ENTITIES = {"Customers", "StockItems", "People", "CustomerCategories", "Cities"}
+
+def source_projection(entity, fields):
+    return ",".join(
+        "[ValidFrom] AS [LastEditedWhen]"
+        if field == "LastEditedWhen" and entity in TEMPORAL_ENTITIES
+        else "[" + field + "]"
+        for field in fields.split()
+    )
+
 def connect():
     password = os.environ["SQL_PASSWORD"].replace("}", "}}")
     return pyodbc.connect(
@@ -33,7 +45,7 @@ def extract():
         # Check source and target projections before creating a batch.
         for entity, (schema, fields) in ENTITIES.items():
             cols = ",".join("[" + x + "]" for x in fields.split())
-            cur.execute(f"SELECT TOP (0) {cols} FROM WideWorldImporters.[{schema}].[{entity}]")
+            cur.execute(f"SELECT TOP (0) {source_projection(entity, fields)} FROM WideWorldImporters.[{schema}].[{entity}]")
             cur.execute(f"SELECT TOP (0) BatchID,{cols} FROM raw.[{entity}]")
         cur.execute("INSERT control.ETLExecution(LoadMode,Status) OUTPUT INSERTED.BatchID VALUES ('FULL','RUNNING')")
         batch = int(cur.fetchone()[0])
@@ -49,7 +61,7 @@ def extract():
             source = f"WideWorldImporters.[{schema}].[{entity}]"
             target = f"raw.[{entity}]"
             expected = cur.execute(f"SELECT COUNT_BIG(*) FROM {source}").fetchone()[0]
-            cur.execute(f"INSERT {target}(BatchID,{cols}) SELECT ?,{cols} FROM {source}", batch)
+            cur.execute(f"INSERT {target}(BatchID,{cols}) SELECT ?,{source_projection(entity, fields)} FROM {source}", batch)
             actual = cur.execute(f"SELECT COUNT_BIG(*) FROM {target} WHERE BatchID=?", batch).fetchone()[0]
             if actual != expected:
                 raise RuntimeError(f"Count mismatch for {entity}")
