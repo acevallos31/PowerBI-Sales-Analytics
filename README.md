@@ -1,33 +1,41 @@
 # Power BI Sales Analytics
 
-Proyecto final individual de Ciencia de Datos 1: análisis de ventas mediante integración de datos y Microsoft Power BI.
+Proyecto final individual de Ciencia de Datos 1. Análisis comercial de la empresa de ejemplo WideWorldImporters de Microsoft.
 
 ## Objetivo
-Analizar el desempeño comercial de la empresa simulada WideWorldImporters para apoyar decisiones sobre ventas, productos, clientes y evolución temporal.
+Analizar ventas, rentabilidad, clientes, vendedores y evolución temporal para apoyar decisiones comerciales.
 
-## Arquitectura prevista
-WideWorldImporters (SQL Server OLTP) → ETL (Python, Pandas y SQL) → SalesAnalyticsDW (esquema estrella) → Power BI Desktop (modo Importación).
+## Arquitectura implementada
+WideWorldImporters (SQL Server OLTP) → ETL → SalesAnalyticsStage (raw, clean, ready, control, quarantine) → SalesAnalyticsDW (esquema estrella) → Power BI Desktop (Importación).
 
-El despliegue será reproducible desde Debian 12 limpio, mediante Docker Compose y un instalador automatizado. Se implementarán carga inicial, validaciones, registros de ejecución y cargas incrementales programadas. El dashboard será exclusivamente Power BI.
+SQL Server 2022 y ejecución programada mediante Docker. Carga inicial, validaciones y detección de cambios implementadas en laboratorio. El instalador multiplataforma y las pruebas adicionales de recuperación quedan para la entrega final.
 
-## Entrega del avance (50 %)
-- PDF: problema, usuarios, decisiones, preguntas, fuente, cantidad de registros, variables, limpieza, objetivo, captura del modelo y tres hallazgos sustentados.
-- Archivo de datos preparado (CSV, Excel o exportación de base de datos).
-- PBIX con página de inicio y vista ejecutiva: mínimo tres KPIs, tres visualizaciones diferentes y un segmentador funcional.
-- Dimensión temporal, relaciones y medidas DAX; títulos, ejes y colores coherentes.
+## Avance académico del 50 % — 29 de noviembre de 2026
+- Modelo: FactVentas, DimFecha, DimCliente, DimProducto, DimVendedor.
+- Power Query: tipos de datos, eliminación de columnas de navegación, sustitución de marcas nulas y nombre de mes.
+- DAX: siete medidas y columna calculada InicioMes.
+- PBIX: Inicio, Vista Ejecutiva, cuatro KPI, tres gráficos y tres segmentadores; navegación y filtrado combinado comprobados por el estudiante.
+- Informe PDF y Word con portada institucional, índice y evidencias preparados fuera del repositorio.
+- Exportación de seis CSV y manifiesto SHA-256 preparados fuera del repositorio.
 
-## Estructura prevista
-- `etl/`: extracción, transformación y carga.
-- `sql/`: esquema dimensional y controles.
-- `scripts/`: instalación y automatización.
-- `tests/`: pruebas de calidad e incrementalidad.
-- `data/`: exportaciones y catálogo.
-- `powerbi/`: PBIX, Power Query y DAX.
-- `docs/`: requerimientos y documentación.
-- `evidence/`: evidencias verificables.
+## Resultados de referencia
+| Indicador | Valor |
+|---|---:|
+| Líneas de venta | 228265 |
+| Documentos distintos | 70510 |
+| Ventas netas | 172261341.20 |
+| Impuestos | 25782098.25 |
+| Ventas totales | 198043439.45 |
+| Utilidad | 85729180.90 |
+| Margen | 49.77 % |
+
+Periodo con ventas: enero 2013 a mayo 2016. El PBIX utiliza datos importados; la consulta sin conexión debe verificarse en Power BI Desktop. Actualizar requiere acceso al origen SQL Server. Los CSV constituyen una exportación independiente, no el origen actual del PBIX.
+
+## Entrega del avance
+PDF, PBIX y datos preparados. La lista de requisitos registrada contempla problema, usuarios, decisiones, preguntas, fuente, registros, variables, limpieza, objetivo, modelo y tres hallazgos; Inicio y Vista Ejecutiva con al menos tres KPI, tres visualizaciones distintas y un segmentador. Confirmar contra la rúbrica oficial antes de entregar.
 
 ## Seguridad y alcance
-Repositorio público independiente. No publicar credenciales, tokens, configuraciones privadas ni datos personales. Se utilizará la base de ejemplo de Microsoft. El código reutilizado del proyecto anterior deberá revisarse antes de publicarse. No se incluyen React, FastAPI ni servicios de IA.
+Repositorio público: no publicar credenciales, tokens, configuraciones privadas ni documentos académicos con datos personales. Se utiliza la base de ejemplo de Microsoft. No se incluyen React, FastAPI ni servicios de IA.
 
-## Estado
-Inicialización documental. El instalador, ETL, datos y PBIX aún no están implementados en este repositorio.
+## Pendientes
+Prueba offline del PBIX, revisión de rúbrica oficial y entrega en Canvas. Instalador multiplataforma y pruebas ampliadas del ETL para el proyecto final.
