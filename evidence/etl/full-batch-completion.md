@@ -1,0 +1,3 @@
+# Cierre de lote FULL 1
+
+La captura SSMS confirma Status=SUCCEEDED, ExtractedRows=338724, AcceptedRows=338724, RejectedRows=0, LoadedRows=228265, ErrorMessage=NULL. Siete checkpoints asociados al lote 1. Marcas observadas: Cities 2015-07-01 16:00 clave 34934; CustomerCategories 2014-01-01 16:15 clave 8; Customers 2016-05-07 00:00 clave 1061; InvoiceLines 2016-05-31 12:00 clave 228265; Invoices 2016-05-31 12:00 clave 70510; People 2016-05-31 23:14 clave 3237; StockItems 2016-05-31 23:12 clave 219. Los seis indicadores agregados conciliaron previamente. Carga inicial validada; prueba de reejecución e incrementalidad pendientes. Captura recibida; publicación del PNG pendiente.
