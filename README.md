@@ -2,6 +2,24 @@
 
 Proyecto final individual de Ciencia de Datos 1. Análisis comercial de la empresa de ejemplo WideWorldImporters de Microsoft.
 
+## Dos modalidades de revisión del proyecto
+
+### 1. Revisión directa del archivo Power BI (recomendada para la evaluación académica)
+Abrir el PBIX entregado por separado en Power BI Desktop para Windows. El modo Importación conserva los datos y permite consultar las cinco páginas, filtros, indicadores, medidas y hallazgos sin Docker, SQL Server ni acceso a la infraestructura del estudiante. No pulsar Actualizar si no se ha configurado un origen accesible. Los CSV entregados permiten revisar los datos de forma independiente.
+
+### 2. Reconstrucción técnica del laboratorio con Docker (opcional)
+Clonar este repositorio y seguir el [manual de instalación](docs/03-instalacion.md). Con Docker Desktop iniciado en Windows, ejecutar en PowerShell:
+
+```powershell
+git clone https://github.com/acevallos31/PowerBI-Sales-Analytics.git
+cd PowerBI-Sales-Analytics
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+En Debian amd64 con Docker Engine y Compose v2, ejecutar `bash install.sh` desde el repositorio. Si el puerto 1433 no está disponible, modificar únicamente SQL_PORT en .env a 14330 y repetir. La instalación reconstruye SQL Server, WideWorldImporters, Stage, DW, ETL, scheduler y exportaciones CSV. El PBIX no se genera mediante Docker: abrir el archivo entregado y, únicamente para actualizarlo, cambiar el origen a localhost,1433 (o localhost,14330), SalesAnalyticsDW y el usuario powerbi_reader con la contraseña local de exports/.reader-password. No compartir credenciales.
+
+La instalación inicial en Windows, segunda ejecución y ciclo automático sin cambios tras la corrección fueron comprobados manualmente. La versión corregida se reejecutó sobre el entorno existente; no se repitió una instalación limpia con esa versión. El instalador integral de Debian no se ha probado. [Evidencias](evidence/installer/windows-validation.md).
+
 ## Objetivo
 Analizar ventas, rentabilidad, clientes, vendedores y evolución temporal para apoyar decisiones comerciales.
 
