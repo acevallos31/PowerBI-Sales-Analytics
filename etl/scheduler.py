@@ -5,6 +5,7 @@ import os
 import re
 import time
 from pathlib import Path
+import pyodbc
 from extract import connect
 from extract_delta import run as extract_delta
 from transform import transform
@@ -33,7 +34,27 @@ def sql_file(name,batch=None):
     finally:
         conn.close()
 
+def wait_for_databases():
+    # SQL Server healthcheck can pass before user databases finish recovery.
+    for attempt in range(1, 61):
+        conn = None
+        try:
+            conn = connect()
+            row = conn.cursor().execute("SELECT COUNT(*) FROM sys.databases WHERE name IN ('WideWorldImporters','SalesAnalyticsStage','SalesAnalyticsDW') AND state_desc='ONLINE'").fetchone()
+            if row[0] == 3:
+                return
+            logging.warning("Waiting for analytical databases: attempt %s/60", attempt)
+        except pyodbc.Error:
+            logging.warning("Waiting for SQL connection: attempt %s/60", attempt)
+        finally:
+            if conn is not None:
+                conn.close()
+        if attempt < 60:
+            time.sleep(5)
+    raise RuntimeError("Analytical databases not ready after bounded retries")
+
 def cycle():
+    wait_for_databases()
     guard=connect()
     try:
         guard.autocommit=True
