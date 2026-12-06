@@ -31,4 +31,4 @@ Esperados: 228265 líneas, 70510 documentos, ventas netas 172261341.20, utilidad
 ## Conflicto de puerto en Windows
 Si 1433 no está disponible, conservar .env y cambiar únicamente SQL_PORT=14330. Volver a ejecutar el instalador. Power BI usará localhost,14330.
 
-**Estado:** instalación inicial y segunda ejecución verificadas en Windows el 5 de diciembre de 2026. Scheduler validado tras reinicio manual. Se incorporaron reintentos de disponibilidad y configuración Compose consistente; estas correcciones aún requieren prueba. Instalador integral en Debian pendiente. Ver [evidencia](../evidence/installer/windows-validation.md).
+**Estado:** instalación inicial y segunda ejecución verificadas en Windows el 5 de diciembre de 2026. Scheduler validado inicialmente tras reinicio manual y posteriormente mediante reejecución del instalador corregido, sin reinicio manual. La instalación limpia de la versión corregida no se repitió. Instalador integral en Debian pendiente. Ver [evidencia](../evidence/installer/windows-validation.md).
