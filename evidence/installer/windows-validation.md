@@ -32,4 +32,7 @@ NO SOURCE CHANGES: baseline=1 delta=0
 2026-12-05 22:25:26,429 INFO ETL CYCLE PASSED: no changes
 ```
 
-La corrección posterior mantiene los mismos archivos Compose para SQL Server al iniciar scheduler, detiene scheduler durante el bootstrap y añade reintentos de disponibilidad. El arranque prematuro es una hipótesis consistente con la evidencia, no una causa confirmada. Queda pendiente revalidar la corrección, verificar hashes de archivos independientemente, probar el instalador integral en Debian y ensayar cambios reales y recuperación. No se ejecutó CI.
+La corrección posterior mantiene los mismos archivos Compose para SQL Server al iniciar scheduler, detiene scheduler durante el bootstrap y añade reintentos de disponibilidad. El arranque prematuro es una hipótesis consistente con la evidencia, no una causa confirmada. Queda pendiente verificar hashes de archivos independientemente, probar el instalador integral en Debian y ensayar cambios reales y recuperación. No se ejecutó CI.
+
+## Revalidación de la corrección
+El 5 de diciembre de 2026, después de actualizar desde main (corrección integrada en 5aa1aa1bf0290dab1fc174ea73b4f6db77e2104c), el estudiante volvió a ejecutar el instalador en Windows sobre el entorno existente. SQL Server quedó Healthy y el scheduler fue recreado. Los logs recientes mostraron delta=0 en las siete entidades, baseline=1 y `2026-12-05 22:30:57,138 INFO ETL CYCLE PASSED: no changes`. No fue necesario reiniciar manualmente el scheduler en esta prueba. La corrección se valida para esta reejecución; no se repitió una instalación limpia con la versión corregida.
