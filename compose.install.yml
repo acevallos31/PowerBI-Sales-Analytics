@@ -1,0 +1,21 @@
+services:
+  installer:
+    build:
+      context: .
+      dockerfile: docker/etl.Dockerfile
+    user: "0:0"
+    environment:
+      SQL_PASSWORD: ${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD}
+    volumes:
+      - ./etl:/app/etl:ro
+      - ./sql:/app/sql:ro
+      - ./exports:/exports
+      - ./data/raw:/backup
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    command: ["python", "/app/etl/install.py"]
+    profiles: ["install"]
+  sqlserver:
+    volumes:
+      - ./data/raw:/restore:ro

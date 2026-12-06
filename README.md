@@ -8,7 +8,7 @@ Analizar ventas, rentabilidad, clientes, vendedores y evolución temporal para a
 ## Arquitectura implementada
 WideWorldImporters (SQL Server OLTP) → ETL → SalesAnalyticsStage (raw, clean, ready, control, quarantine) → SalesAnalyticsDW (esquema estrella) → Power BI Desktop (Importación).
 
-SQL Server 2022 y ejecución programada mediante Docker. Carga inicial, validaciones y detección de cambios implementadas en laboratorio. El instalador multiplataforma y las pruebas adicionales de recuperación quedan fuera del cierre académico como mejoras futuras.
+SQL Server 2022 y ejecución programada mediante Docker. Carga inicial, validaciones y detección de cambios implementadas en laboratorio. Se incorporó un instalador multiplataforma basado en Docker; su prueba integral en Windows y Debian está pendiente.
 
 ## Avance académico del 50 % — 29 de noviembre de 2026
 - Modelo: FactVentas, DimFecha, DimCliente, DimProducto, DimVendedor.
@@ -48,4 +48,7 @@ Repositorio público: no publicar credenciales, tokens, configuraciones privadas
 - [Validación del dashboard final](evidence/powerbi/final-dashboard-validation.md).
 
 ## Pendientes
-Video demostrativo y entrega en Canvas. Como mejoras técnicas futuras: instalador integral multiplataforma, TLS confiable y pruebas ampliadas de recuperación y cambios en origen. No se afirma una nueva ejecución CI.
+Video demostrativo y entrega en Canvas. Pendientes técnicos: prueba integral del instalador en Windows y Debian, TLS confiable y pruebas ampliadas de recuperación y cambios en origen. No se afirma una nueva ejecución CI.
+
+## Instalación del laboratorio
+Consultar [instrucciones de instalación](docs/03-instalacion.md). Con Docker iniciado, ejecutar `bash install.sh` en Debian o `powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1` en Windows. Usar un entorno dedicado. El instalador no está validado de extremo a extremo todavía.

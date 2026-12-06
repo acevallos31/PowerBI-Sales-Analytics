@@ -20,3 +20,5 @@ Thumbs.db
 /data/raw/
 /data/processed/
 *.tmp
+
+/exports/
