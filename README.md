@@ -8,7 +8,7 @@ Analizar ventas, rentabilidad, clientes, vendedores y evolución temporal para a
 ## Arquitectura implementada
 WideWorldImporters (SQL Server OLTP) → ETL → SalesAnalyticsStage (raw, clean, ready, control, quarantine) → SalesAnalyticsDW (esquema estrella) → Power BI Desktop (Importación).
 
-SQL Server 2022 y ejecución programada mediante Docker. Carga inicial, validaciones y detección de cambios implementadas en laboratorio. El instalador multiplataforma y las pruebas adicionales de recuperación quedan para la entrega final.
+SQL Server 2022 y ejecución programada mediante Docker. Carga inicial, validaciones y detección de cambios implementadas en laboratorio. El instalador multiplataforma y las pruebas adicionales de recuperación quedan fuera del cierre académico como mejoras futuras.
 
 ## Avance académico del 50 % — 29 de noviembre de 2026
 - Modelo: FactVentas, DimFecha, DimCliente, DimProducto, DimVendedor.
@@ -31,8 +31,13 @@ SQL Server 2022 y ejecución programada mediante Docker. Carga inicial, validaci
 
 Periodo con ventas: enero 2013 a mayo 2016. El PBIX utiliza datos importados; la consulta sin conexión fue confirmada manualmente por el estudiante en Power BI Desktop. Actualizar requiere acceso al origen SQL Server. Los CSV constituyen una exportación independiente, no el origen actual del PBIX.
 
-## Entrega del avance
-PDF, PBIX y datos preparados. La lista de requisitos registrada contempla problema, usuarios, decisiones, preguntas, fuente, registros, variables, limpieza, objetivo, modelo y tres hallazgos; Inicio y Vista Ejecutiva con al menos tres KPI, tres visualizaciones distintas y un segmentador. Confirmar contra la rúbrica oficial antes de entregar.
+## Entrega final — 7 de diciembre de 2026
+- Cinco páginas: Inicio, Vista Ejecutiva, Análisis detallado, Análisis temporal e Insights y recomendaciones.
+- Trece medidas DAX, incluidas seis medidas de comparación temporal y participación comercial.
+- Comparaciones equivalentes para 2016 (enero a mayo), formato condicional y navegación mediante marcadores.
+- Seis hallazgos con interpretación y recomendaciones.
+- Entregables académicos: PBIX, CSV, informe breve y video demostrativo. Los tres primeros se prepararon fuera del repositorio público; video y entrega en Canvas pendientes.
+- El drill-through no se incorporó; se priorizó la exploración mediante segmentadores y gráficos.
 
 ## Seguridad y alcance
 Repositorio público: no publicar credenciales, tokens, configuraciones privadas ni documentos académicos con datos personales. Se utiliza la base de ejemplo de Microsoft. No se incluyen React, FastAPI ni servicios de IA.
@@ -40,5 +45,7 @@ Repositorio público: no publicar credenciales, tokens, configuraciones privadas
 ## Evidencias
 - [Validación Power BI y fórmulas DAX](evidence/powerbi/advance-50-validation.md).
 
+- [Validación del dashboard final](evidence/powerbi/final-dashboard-validation.md).
+
 ## Pendientes
-Revisión de rúbrica oficial y entrega en Canvas. Instalador multiplataforma y pruebas ampliadas del ETL para el proyecto final.
+Video demostrativo y entrega en Canvas. Como mejoras técnicas futuras: instalador integral multiplataforma, TLS confiable y pruebas ampliadas de recuperación y cambios en origen. No se afirma una nueva ejecución CI.
