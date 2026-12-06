@@ -2,6 +2,9 @@
 
 Requiere Docker Desktop con contenedores Linux en Windows x86-64, o Docker Engine con Compose v2 en Debian amd64; conexión a Internet, espacio libre suficiente y memoria para SQL Server y ETL (se recomiendan 8 GB disponibles y 20 GB libres). Docker debe estar iniciado. No requiere Proxmox.
 
+## Alcance de la revisión
+La revisión académica directa se realiza abriendo el PBIX entregado por separado en Power BI Desktop, sin instalar este laboratorio ni actualizar datos. Este manual corresponde a la segunda modalidad, la reconstrucción técnica opcional del entorno de datos. Docker no genera ni ejecuta el archivo PBIX.
+
 ## Windows (PowerShell)
 ```powershell
 git clone https://github.com/acevallos31/PowerBI-Sales-Analytics.git
