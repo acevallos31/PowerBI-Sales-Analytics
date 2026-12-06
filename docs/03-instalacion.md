@@ -28,4 +28,7 @@ docker compose -f docker-compose.yml -f compose.scheduler.yml --profile schedule
 ```
 Esperados: 228265 líneas, 70510 documentos, ventas netas 172261341.20, utilidad 85729180.90. El intervalo se toma de ETL_INTERVAL_SECONDS en .env (86400 en la plantilla actual; para 15 minutos usar 900). El instalador no instala Docker ni Power BI Desktop.
 
-**Estado:** instalador implementado y pendiente de prueba integral desde cero en Windows y Debian. No confundir revisión de código con ejecución real.
+## Conflicto de puerto en Windows
+Si 1433 no está disponible, conservar .env y cambiar únicamente SQL_PORT=14330. Volver a ejecutar el instalador. Power BI usará localhost,14330.
+
+**Estado:** instalación inicial y segunda ejecución verificadas en Windows el 5 de diciembre de 2026. Scheduler validado tras reinicio manual. Se incorporaron reintentos de disponibilidad y configuración Compose consistente; estas correcciones aún requieren prueba. Instalador integral en Debian pendiente. Ver [evidencia](../evidence/installer/windows-validation.md).
