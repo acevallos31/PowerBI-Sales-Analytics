@@ -1,30 +1,31 @@
-# Instalación reproducible (procedimiento previsto)
+# Instalación reproducible
 
-## Preparación
-1. Crear VM nueva Debian 12 amd64, con recursos descritos en arquitectura.
-2. Asignar hostname powerbi-analytics e IP propia; habilitar SSH y actualizar el sistema.
-3. Instalar Git y certificados CA si no están disponibles.
-4. Clonar el repositorio público.
+Requiere Docker Desktop con contenedores Linux en Windows x86-64, o Docker Engine con Compose v2 en Debian amd64; conexión a Internet, espacio libre suficiente y memoria para SQL Server y ETL (se recomiendan 8 GB disponibles y 20 GB libres). Docker debe estar iniciado. No requiere Proxmox.
 
-```bash
-sudo apt update
-sudo apt install -y git ca-certificates
+## Windows (PowerShell)
+```powershell
 git clone https://github.com/acevallos31/PowerBI-Sales-Analytics.git
 cd PowerBI-Sales-Analytics
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-## Contrato del instalador (pendiente)
-El comando objetivo será sudo bash install.sh. El instalador deberá comprobar arquitectura y recursos, instalar Docker y Compose, solicitar o generar credenciales locales, levantar servicios, esperar disponibilidad SQL, descargar y restaurar respaldo verificado, crear el DW, ejecutar carga inicial, configurar automatización y exportar datos. Una segunda ejecución no deberá destruir datos ni duplicar ventas.
+## Debian (Bash)
+```bash
+git clone https://github.com/acevallos31/PowerBI-Sales-Analytics.git
+cd PowerBI-Sales-Analytics
+bash install.sh
+```
 
-## Verificación prevista
-- Docker Compose: servicios saludables.
-- SQL Server: origen y destino accesibles.
-- ETL: conteos de origen, destino y rechazos reconciliados; claves únicas y relaciones válidas.
-- Incremental: repetir sin cambios y probar registros nuevos y modificados en un entorno de prueba.
-- Programador: comprobar frecuencia, próxima ejecución y registro de resultados.
-- Power BI: configurar servidor y base, actualizar, guardar y verificar apertura desconectada.
+Los lanzadores generan .env si no existe, arrancan SQL Server, ejecutan el bootstrap común en Docker, restauran el respaldo estándar de Microsoft, crean tablas, cargan el DW vacío, validan totales, exportan CSV y arrancan el scheduler. No eliminan volúmenes ni sobrescriben bases existentes. Ejecutar en un entorno dedicado, no simultáneamente con otro ETL. Si hay un lote pendiente o una instantánea distinta de la referencia, se detienen para revisión manual. No borrar volúmenes para solucionar errores.
 
-## Evidencias
-Guardar salida de comandos y capturas sin contraseñas, IP privadas ni datos sensibles. Registrar versión, fecha, resultado y cualquier fallo. No marcar como exitoso hasta ejecutar cada prueba.
+## Power BI
+Abrir el PBIX entregado por separado. No es necesario instalar SQL para consultarlo. Para actualizar desde el entorno reconstruido, cambiar el servidor en Power Query a localhost,1433 (o el SQL_PORT configurado), base SalesAnalyticsDW, usuario powerbi_reader y contraseña local en exports/.reader-password. No compartir .env ni dicho archivo. TLS confiable requiere configuración adicional; el laboratorio usa confianza en el certificado del servidor. Los CSV y manifest.json se generan en exports/; no compartir el archivo de contraseña. El PBIX no cambia automáticamente a CSV.
 
-**Estado:** el instalador aún no existe. Los pasos posteriores a clonar son criterios de implementación, no instrucciones funcionales verificadas.
+## Verificación
+```bash
+docker compose ps
+docker compose -f docker-compose.yml -f compose.scheduler.yml --profile scheduler logs --tail 50 scheduler
+```
+Esperados: 228265 líneas, 70510 documentos, ventas netas 172261341.20, utilidad 85729180.90. El intervalo se toma de ETL_INTERVAL_SECONDS en .env (86400 en la plantilla actual; para 15 minutos usar 900). El instalador no instala Docker ni Power BI Desktop.
+
+**Estado:** instalador implementado y pendiente de prueba integral desde cero en Windows y Debian. No confundir revisión de código con ejecución real.
