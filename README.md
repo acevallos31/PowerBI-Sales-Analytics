@@ -48,7 +48,7 @@ Repositorio público: no publicar credenciales, tokens, configuraciones privadas
 - [Validación del dashboard final](evidence/powerbi/final-dashboard-validation.md).
 
 ## Pendientes
-Video demostrativo y entrega en Canvas. Pendientes técnicos: revalidación de la corrección de arranque del scheduler y prueba integral del instalador en Debian, TLS confiable y pruebas ampliadas de recuperación y cambios en origen. No se afirma una nueva ejecución CI.
+Video demostrativo y entrega en Canvas. Pendientes técnicos: prueba integral del instalador en Debian, TLS confiable y pruebas ampliadas de recuperación y cambios en origen. No se afirma una nueva ejecución CI.
 
 ## Instalación del laboratorio
-Consultar [instrucciones de instalación](docs/03-instalacion.md). Con Docker iniciado, ejecutar `bash install.sh` en Debian o `powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1` en Windows. Usar un entorno dedicado. Windows: carga y exportación verificadas; scheduler validado tras reinicio manual. Corrección de arranque pendiente de revalidación. [Evidencia](evidence/installer/windows-validation.md).
+Consultar [instrucciones de instalación](docs/03-instalacion.md). Con Docker iniciado, ejecutar `bash install.sh` en Debian o `powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1` en Windows. Usar un entorno dedicado. Windows: carga y exportación verificadas; scheduler validado tras reinicio manual y posteriormente mediante reejecución del instalador corregido sin intervención manual. [Evidencia](evidence/installer/windows-validation.md).
