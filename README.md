@@ -5,7 +5,7 @@ Proyecto final individual de Ciencia de Datos 1. Análisis comercial de la empre
 ## Dos modalidades de revisión del proyecto
 
 ### 1. Revisión directa del archivo Power BI (recomendada para la evaluación académica)
-Abrir el PBIX entregado por separado en Power BI Desktop para Windows. El modo Importación conserva los datos y permite consultar las cinco páginas, filtros, indicadores, medidas y hallazgos sin Docker, SQL Server ni acceso a la infraestructura del estudiante. No pulsar Actualizar si no se ha configurado un origen accesible. Los CSV entregados permiten revisar los datos de forma independiente.
+Abrir el PBIX entregado por separado en Power BI Desktop para Windows. El modo Importación conserva los datos y permite consultar las páginas, filtros, indicadores, medidas y hallazgos sin Docker, SQL Server ni acceso a la infraestructura del estudiante. No pulsar Actualizar si no se ha configurado un origen accesible. Los CSV entregados permiten revisar los datos de forma independiente.
 
 ### 2. Reconstrucción técnica del laboratorio con Docker (opcional)
 Clonar este repositorio y seguir el [manual de instalación](docs/03-instalacion.md). Con Docker Desktop iniciado en Windows, ejecutar en PowerShell:
@@ -50,12 +50,12 @@ SQL Server 2022 y ejecución programada mediante Docker. Carga inicial, validaci
 Periodo con ventas: enero 2013 a mayo 2016. El PBIX utiliza datos importados; la consulta sin conexión fue confirmada manualmente por el estudiante en Power BI Desktop. Actualizar requiere acceso al origen SQL Server. Los CSV constituyen una exportación independiente, no el origen actual del PBIX.
 
 ## Entrega final — 7 de diciembre de 2026
-- Cinco páginas: Inicio, Vista Ejecutiva, Análisis detallado, Análisis temporal e Insights y recomendaciones.
+- Versión base: cinco páginas (Inicio, Vista Ejecutiva, Análisis detallado, Análisis temporal e Insights y recomendaciones). Revisión por retroalimentación docente: seis páginas visibles, incluida Análisis de vendedores, y una página oculta de Detalle de vendedor configurada para drill-through; prueba funcional pendiente.
 - Trece medidas DAX, incluidas seis medidas de comparación temporal y participación comercial.
 - Comparaciones equivalentes para 2016 (enero a mayo), formato condicional y navegación mediante marcadores.
 - Seis hallazgos con interpretación y recomendaciones.
 - Entregables académicos: PBIX, CSV, informe breve y video demostrativo. Los tres primeros se prepararon fuera del repositorio público; video y entrega en Canvas pendientes.
-- El drill-through no se incorporó; se priorizó la exploración mediante segmentadores y gráficos.
+- La revisión incorpora drill-through por vendedor y comparación de margen y composición de ventas. Validación estructural completada; se requiere prueba en Power BI Desktop.
 
 ## Seguridad y alcance
 Repositorio público: no publicar credenciales, tokens, configuraciones privadas ni documentos académicos con datos personales. Se utiliza la base de ejemplo de Microsoft. No se incluyen React, FastAPI ni servicios de IA.
@@ -70,3 +70,8 @@ Video demostrativo y entrega en Canvas. Pendientes técnicos: prueba integral de
 
 ## Instalación del laboratorio
 Consultar [instrucciones de instalación](docs/03-instalacion.md). Con Docker iniciado, ejecutar `bash install.sh` en Debian o `powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1` en Windows. Usar un entorno dedicado. Windows: carga y exportación verificadas; scheduler validado tras reinicio manual y posteriormente mediante reejecución del instalador corregido sin intervención manual. [Evidencia](evidence/installer/windows-validation.md).
+
+## Revisión de recomendaciones docentes
+- Archer Lamble lidera ventas netas ($17.94 M); Hudson Onslow lidera margen (50.09 %). Novelty Shop representa entre 70.48 % y 73.50 % de las ventas de cada vendedor.
+- Meta ilustrativa propuesta: crecimiento interanual de ventas netas de 8 %; enero–mayo 2016 habría alcanzado 92.40 % de esa meta. No es presupuesto oficial ni pronóstico.
+- [Análisis y validación de la revisión](evidence/powerbi/teacher-feedback-review.md). El PBIX y el informe se entregan fuera de este repositorio público.
