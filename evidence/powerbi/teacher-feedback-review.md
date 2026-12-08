@@ -1,6 +1,6 @@
 # Revisión final por recomendaciones docentes — 7 de diciembre de 2026
 
-Se amplió la problemática y se priorizó el análisis comercial en el informe (18 páginas frente a 34 del avance). Se conservaron ETL, DW, 13 medidas y dos modalidades de revisión.
+Se amplió la problemática y se priorizó el análisis comercial en el informe final ampliado de 45 páginas, conservando las 36 figuras del avance de 34 páginas y ampliando el análisis comercial. Se conservaron ETL, DW, 13 medidas y dos modalidades de revisión.
 
 ## Comparación de vendedores
 Cálculos reproducidos sobre 228265 líneas del CSV integrado, agrupando por vendedor. Margen = utilidad/ventas netas; participación Novelty Shop = ventas netas de esa categoría/ventas netas del vendedor.
@@ -33,6 +33,9 @@ Análisis de vendedores contiene gráfico de margen, composición por categoría
 3. Seleccionar Hudson Onslow y utilizar menú contextual de obtención de detalles (o botón de drill-through).
 4. Comprobar ventas 17315102.70, utilidad 8672342.65 y margen 50.09 %; volver y repetir con Archer Lamble.
 5. Guardar y grabar demostración. No presentar esta prueba como aprobada hasta ejecutarla.
+
+## Cierre académico
+El estudiante confirmó que cargó el video y realizó la entrega. El informe definitivo ampliado conserva las evidencias originales e incorpora la comparación de las cinco categorías de clientes por vendedor, las 13 medidas y las pruebas de reproducibilidad. La confirmación de entrega no constituye por sí sola evidencia de validación funcional del drill-through.
 
 Referencia: https://learn.microsoft.com/es-es/power-bi/create-reports/desktop-drillthrough
 No se publican PBIX, informe, guion ni datos personales. No se modificó infraestructura ni se ejecutó CI.
