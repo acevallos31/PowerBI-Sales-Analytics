@@ -54,7 +54,7 @@ Periodo con ventas: enero 2013 a mayo 2016. El PBIX utiliza datos importados; la
 - Trece medidas DAX, incluidas seis medidas de comparación temporal y participación comercial.
 - Comparaciones equivalentes para 2016 (enero a mayo), formato condicional y navegación mediante marcadores.
 - Seis hallazgos con interpretación y recomendaciones.
-- Entregables académicos: PBIX, CSV, informe breve y video demostrativo. Los tres primeros se prepararon fuera del repositorio público; video y entrega en Canvas pendientes.
+- Entregables académicos: PBIX, CSV, informe final ampliado de 45 páginas y video demostrativo, entregados fuera del repositorio público. El estudiante confirmó la entrega en Canvas.
 - La revisión incorpora drill-through por vendedor y comparación de margen y composición de ventas. Validación estructural completada; se requiere prueba en Power BI Desktop.
 
 ## Seguridad y alcance
@@ -66,7 +66,7 @@ Repositorio público: no publicar credenciales, tokens, configuraciones privadas
 - [Validación del dashboard final](evidence/powerbi/final-dashboard-validation.md).
 
 ## Pendientes
-Video demostrativo y entrega en Canvas. Pendientes técnicos: prueba integral del instalador en Debian, TLS confiable y pruebas ampliadas de recuperación y cambios en origen. No se afirma una nueva ejecución CI.
+Entrega académica completada según confirmación del estudiante. Pendientes técnicos (mejoras futuras): prueba integral del instalador en Debian, TLS confiable y pruebas ampliadas de recuperación y cambios en origen. No se afirma una nueva ejecución CI.
 
 ## Instalación del laboratorio
 Consultar [instrucciones de instalación](docs/03-instalacion.md). Con Docker iniciado, ejecutar `bash install.sh` en Debian o `powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1` en Windows. Usar un entorno dedicado. Windows: carga y exportación verificadas; scheduler validado tras reinicio manual y posteriormente mediante reejecución del instalador corregido sin intervención manual. [Evidencia](evidence/installer/windows-validation.md).
